@@ -14,6 +14,7 @@
   </header>
 
   <main>
+    <?php print '<p>Welcome to a PHP-enabled WEB-250 site!';?>
     <nav aria-label="web-250-assignments">
       <ul>
         <li><a href="asgn01">Assignment 01</a></li>
