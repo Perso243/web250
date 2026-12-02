@@ -17,11 +17,12 @@
     <?php print '<p>Welcome to a PHP-enabled WEB-250 site!';?>
     <nav aria-label="web-250-assignments">
       <ul>
-        <li><a href="asgn01">Assignment 01</a></li>
-        <li><a href="asgn02-inheritance">Assignment 02</a></li>
-        <li><a href="asgn03-static">Assignment 03</a></li>
-        <li><a href="asgn04-constructors">Assignment 04</a></li>
-        <li><a href="asgn05-bike-and-bird">Assignment 05</a></li>
+        <li><a href="asgn01/index.php">Assignment 1</a></li>
+        <li><a href="asgn02-inheritance/index.php">Assignment 2</a></li>
+        <li><a href="asgn03-static/index.php">Assignment 3</a></li>
+        <li><a href="asgn04-constructors/index.php">Assignment 4</a></li>
+        <li><a href="asgn05-bike-and-bird/index.php">Assignment 5</a></li>
+        <li>Assignment 7 SOON!</li>
       </ul>
     </nav>
   </main>
