@@ -22,7 +22,7 @@
         <li><a href="asgn03-static/index.php">Assignment 3</a></li>
         <li><a href="asgn04-constructors/index.php">Assignment 4</a></li>
         <li><a href="asgn05-bike-and-bird/index.php">Assignment 5</a></li>
-        <li>Assignment 7 SOON!</li>
+        <li><a href="asgn07/public/index.php">Assignment 7</a></li>
       </ul>
     </nav>
   </main>
