@@ -14,10 +14,10 @@
        use <strong>VS Code + Xdebug on localhost</strong>.</p>
     <ul>
         <li><a href="sandbox/sandbox_breakpoints.php">Guided sandbox</a></li>
-        <li><a href="exercises/exercise01_variables.php">01 — Variables and Watch</a></li>
-        <li><a href="exercises/exercise02_loop_watch.php">02 — Loop and conditional breakpoint</a></li>
-        <li><a href="exercises/exercise03_functions_stack.php">03 — Functions and Call Stack</a></li>
-        <li><a href="exercises/exercise04_find_bug.php">04 — Trace and fix a logic error</a></li>
+        <li><a href="hw_exercises/exercise01_variables.php">01 — Variables and Watch</a></li>
+        <li><a href="hw_exercises/exercise02_loop_watch.php">02 — Loop and conditional breakpoint</a></li>
+        <li><a href="hw_exercises/exercise03_functions_stack.php">03 — Functions and Call Stack</a></li>
+        <li><a href="hw_exercises/exercise04_find_bug.php">04 — Trace and fix a logic error</a></li>
     </ul>
     <p><a href="../index.php">WEB-250 course index (if available)</a></p>
 </body>

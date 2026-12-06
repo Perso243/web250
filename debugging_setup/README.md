@@ -33,20 +33,20 @@
 
 ## Exercise 03 — Step Into / Step Out / Call Stack
 
-- Predicted output: TODO
-- Which function called `formatObservation()`?: TODO
-- What Step Into showed that Step Over would skip: TODO
-- Where Step Out returned you: TODO
-- Screenshot: `evidence/03_call_stack.png` — TODO caption
+- Predicted output: "Eastern Towhee: 2 sightings\n"
+- Which function called `formatObservation()`?: describeBird()
+- What Step Into showed that Step Over would skip: The inner workings of the called functions
+- Where Step Out returned you: The external function call
+- Screenshot: `evidence/03_call_stack.png` — uploaded
 
 ## Exercise 04 — Find and fix the bug
 
-- Original incorrect browser output: TODO
-- Values you observed while stepping through the loop: TODO
-- Original error and minimal correction (in your words): TODO
-- Corrected output: TODO
-- Why PHP did not raise an exception: TODO
-- Screenshot: `evidence/04_fixed_bug.png` — TODO caption
+- Original incorrect browser output: 4
+- Values you observed while stepping through the loop: 0, 2, 3, 4
+- Original error and minimal correction (in your words): Line 15 error, total would be set to the current count instead of adding to a running total, correction: $total = $count becomes $total += $count
+- Corrected output: 9
+- Why PHP did not raise an exception: The error was in the logic, meaning that the code itself was perfectly runnable, and that's all that PHP cares about
+- Screenshot: `evidence/04_fixed_bug.png` — uploaded
 
 ## How to view this project
 
