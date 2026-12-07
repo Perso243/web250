@@ -38,16 +38,7 @@ final class Bird
 
     $birds = [];
     foreach ($rows as $row) {
-      // Let's do some hydration, baby!
-      $bird = new self();
-      $bird->id = (int) $row['id'];
-      $bird->common_name = (string) $row['common_name'];
-      $bird->scientific_name = (string) $row['scientific_name'];
-      $bird->family_name = (string) $row['family_name'];
-      $bird->primary_habitat = (string) $row['primary_habitat'];
-      $bird->seasonal_status = (string) $row['seasonal_status'];
-      $bird->description = (string) $row['description'];
-      $birds[] = $bird;
+      $birds[] = Bird::from_row($row);
     }
 
     return $birds;
@@ -75,7 +66,6 @@ final class Bird
     $bird->primary_habitat = (string) $row['primary_habitat'];
     $bird->seasonal_status = (string) $row['seasonal_status'];
     $bird->description = (string) $row['description'];
-    $birds[] = $bird;
 
     return $bird;
   }
@@ -84,12 +74,31 @@ final class Bird
   private static function from_row(array $row): self
   {
     // TODO: Populate all seven properties and return the Bird object.
-    throw new LogicException('Implement Bird::from_row().');
+    $bird = new self();
+    $bird->id = (int) $row['id'];
+    $bird->common_name = (string) $row['common_name'];
+    $bird->scientific_name = (string) $row['scientific_name'];
+    $bird->family_name = (string) $row['family_name'];
+    $bird->primary_habitat = (string) $row['primary_habitat'];
+    $bird->seasonal_status = (string) $row['seasonal_status'];
+    $bird->description = (string) $row['description'];
+
+    return $bird;
   }
 
   public static function count_all(): int
   {
     // TODO: Return the number of rows in birds (no hydration needed).
-    throw new LogicException('Implement Bird::count_all().');
+    if (self::$database === null) {
+      throw new RuntimeException('count_all() only works once you have set_database()!');
+    }
+
+    $sql = 'SELECT COUNT(*) FROM birds';
+    $statement = self::$database->query($sql);
+    $row = $statement->fetch(PDO::FETCH_ASSOC);
+
+    $count = (int) $row['COUNT(*)'];
+    return $count;
   }
 }
+    

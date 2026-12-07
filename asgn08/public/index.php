@@ -17,6 +17,7 @@ bird_image_links')->fetchColumn();
   Bird::set_database($pdo);
   $birds = Bird::find_all();
   $bird = Bird::find_by_id(2);
+  $count = Bird::count_all();
   // The labels are fixed; every numeric count comes from the database.
   $summary = [
     [
