@@ -56,7 +56,28 @@ final class Bird
   public static function find_by_id(int $id): ?self
   {
     // TODO: Use a prepared statement; return a Bird or null.
-    throw new LogicException('Implement Bird::find_by_id().');
+    $sql = 'SELECT * FROM birds WHERE id = :id LIMIT 1';
+    $statement = self::$database->prepare($sql);
+    $statement->bindValue(':id', $id, PDO::PARAM_INT);
+    $statement->execute();
+    $row = $statement->fetch(PDO::FETCH_ASSOC);
+
+    if (!$row) { 
+      return null;
+    };
+
+    // Create the Bird
+    $bird = new self();
+    $bird->id = (int) $row['id'];
+    $bird->common_name = (string) $row['common_name'];
+    $bird->scientific_name = (string) $row['scientific_name'];
+    $bird->family_name = (string) $row['family_name'];
+    $bird->primary_habitat = (string) $row['primary_habitat'];
+    $bird->seasonal_status = (string) $row['seasonal_status'];
+    $bird->description = (string) $row['description'];
+    $birds[] = $bird;
+
+    return $bird;
   }
 
   // Refactoring task: both query methods should reuse this single mapper.

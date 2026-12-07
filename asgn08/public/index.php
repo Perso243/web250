@@ -16,6 +16,7 @@ bird_image_links')->fetchColumn();
   $pdo = (isset($pdo) && $pdo instanceof PDO) ? $pdo : Database::connect();
   Bird::set_database($pdo);
   $birds = Bird::find_all();
+  $bird = Bird::find_by_id(2);
   // The labels are fixed; every numeric count comes from the database.
   $summary = [
     [
