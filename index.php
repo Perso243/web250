@@ -23,6 +23,7 @@
         <li><a href="asgn04-constructors/index.php">Assignment 4</a></li>
         <li><a href="asgn05-bike-and-bird/index.php">Assignment 5</a></li>
         <li><a href="asgn07/public/index.php">Assignment 7</a></li>
+        <li><a href="asgn08/public/index.php">Assignment 8</a></li>
         <li><a href="debugging_setup/index.php">Bonus: Debugging</a></li>
       </ul>
     </nav>
