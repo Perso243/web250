@@ -4,20 +4,19 @@ $database_name = '';
 $summary = [];
 $error_message = null;
 try {
-  $database = Database::connect();
-  // Each query returns one value. fetchColumn() retrieves that value.
-  $database_name = (string) $database->query('SELECT DATABASE()')->fetchColumn();
-  $bird_count = (int) $database->query('SELECT COUNT(*) FROM birds')->fetchColumn();
-  $image_count = (int) $database->query('SELECT COUNT(*) FROM 
-bird_images')->fetchColumn();
-  $link_count = (int) $database->query('SELECT COUNT(*) FROM 
-bird_image_links')->fetchColumn();
-
+  // Create database and get birds
   $pdo = (isset($pdo) && $pdo instanceof PDO) ? $pdo : Database::connect();
   Bird::set_database($pdo);
   $birds = Bird::find_all();
-  $bird = Bird::find_by_id(2);
-  $count = Bird::count_all();
+
+  // Other prep
+  $database_name = (string) $pdo->query('SELECT DATABASE()')->fetchColumn();
+  $bird_count = Bird::count_all();
+  $image_count = (int) $pdo->query('SELECT COUNT(*) FROM 
+bird_images')->fetchColumn();
+  $link_count = (int) $pdo->query('SELECT COUNT(*) FROM 
+bird_image_links')->fetchColumn();
+
   // The labels are fixed; every numeric count comes from the database.
   $summary = [
     [
@@ -77,6 +76,7 @@ bird_image_links')->fetchColumn();
       </tbody>
     </table>
     <p>The image files are saved for a future assignment. No bird list, image gallery, or resizing is included here.</p>
+    <a href="birds.php">To birds</a>
   <?php endif; ?>
 </body>
 

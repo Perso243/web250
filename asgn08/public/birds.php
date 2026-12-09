@@ -3,12 +3,55 @@
 // TODO: require private/initialize.php, get Bird::find_all(), output an
 // accessible HTML table of bird names, scientific names, habitat, season,
 // and links to bird.php?id=... . Escape all database-derived text.
+
+require_once __DIR__ . '/../private/initialize.php';
+
+try {
+  $pdo = (isset($pdo) && $pdo instanceof PDO) ? $pdo : Database::connect();
+  Bird::set_database($pdo);
+  $birds = Bird::find_all();
+} catch (PDOException $e) {
+  error_log($e->getMessage());
+  http_response_code(500);
+  exit('Could not load birds. Check the database connection.');
+}
 ?>
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>WNC Bird Directory</title></head>
+
+<head>
+  <meta charset="utf-8">
+  <title>WNC Bird Directory</title>
+</head>
+
 <body>
-    <h1>WNC Bird Directory</h1>
-    <p>TODO: Replace this paragraph with your directory table.</p>
+  <h1>WNC Bird Directory</h1>
+  <?php if (count($birds) === 0): ?>
+    <p>No bird records were found.</p>
+  <?php else: ?>
+    <table>
+      <caption>All birds</caption>
+      <thead>
+        <th scope="col">Common name</th>
+        <th scope="col">Scientific name</th>
+        <th scope="col">Primary habitat</th>
+        <th scope="col">Seasonal staus</th>
+        <th scope="col">More</th>
+      </thead>
+      <tbody>
+        <?php foreach ($birds as $bird): ?>
+          <tr>
+            <td><?= h($bird->common_name) ?></td>
+            <td><?= h($bird->scientific_name) ?></td>
+            <td><?= h($bird->primary_habitat) ?></td>
+            <td><?= h($bird->primary_habitat) ?></td>
+            <td><a href="<?= 'bird.php?id=' . $bird->id ?>">View details</a></td>
+          </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  <?php endif; ?>
+  <p><a href="index.php">Return home</a></p>
 </body>
+
 </html>

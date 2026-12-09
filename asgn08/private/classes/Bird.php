@@ -58,14 +58,7 @@ final class Bird
     };
 
     // Create the Bird
-    $bird = new self();
-    $bird->id = (int) $row['id'];
-    $bird->common_name = (string) $row['common_name'];
-    $bird->scientific_name = (string) $row['scientific_name'];
-    $bird->family_name = (string) $row['family_name'];
-    $bird->primary_habitat = (string) $row['primary_habitat'];
-    $bird->seasonal_status = (string) $row['seasonal_status'];
-    $bird->description = (string) $row['description'];
+    $bird = Bird::from_row($row);
 
     return $bird;
   }
