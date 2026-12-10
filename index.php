@@ -25,6 +25,7 @@
         <li><a href="asgn07/public/index.php">Assignment 7</a></li>
         <li><a href="asgn08/public/index.php">Assignment 8</a></li>
         <li><a href="asgn09/public/index.php">Assignment 9</a></li>
+        <li><a href="asgn10/public/index.php">Assignment 10</a></li>
         <li><a href="debugging_setup/index.php">Bonus: Debugging</a></li>
       </ul>
     </nav>
