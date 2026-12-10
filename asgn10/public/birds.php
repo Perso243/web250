@@ -32,6 +32,7 @@ $birds = Bird::find_all();
           <th scope="col">Primary Habitat</th>
           <th scope="col">Seasonal Status</th>
           <th scope="col">Details</th>
+          <th scope= "col">Edit</th>
         </tr>
       </thead>
       <tbody>
@@ -42,6 +43,7 @@ $birds = Bird::find_all();
             <td><?= h($bird->primary_habitat) ?></td>
             <td><?= h($bird->seasonal_status) ?></td>
             <td><a href="bird.php?id=<?= (int) $bird->id ?>">View details</a></td>
+            <td><a href="bird_edit.php?id=<?= (int) $bird->id ?>">Edit entry</a></td>
           </tr>
         <?php endforeach; ?>
       </tbody>
